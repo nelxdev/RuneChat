@@ -76,30 +76,13 @@ bun install
 bun run dev
 ```
 
-For image input in a deployed environment, set `PUBLIC_BASE_URL` to RuneChat's
-public HTTPS URL. RuneChat serves each image at a temporary opaque URL so the
-model provider can fetch it without a base64-encoded chat payload.
-
-Image uploads are rate-limited and held temporarily. Browser clients hosted on
-the same origin work automatically; if you host a client separately, set
-`CORS_ORIGINS` to its exact comma-separated HTTPS origin(s).
-
 ## Railway deployment
 
-Deploy the repository root, not `src/`: the root contains `package.json`,
-`server.ts`, and the Railway configuration. `railway.json` explicitly builds
-the Vite client with `bun run build` and starts the Bun server with
-`bun run start`, so Railway serves both the web app and its `/api` endpoints.
-Set Railway's **Root Directory** to the repository root (leave it blank for a
-single-repository service) and set `PUBLIC_BASE_URL` to the generated Railway
-domain when using image attachments.
+When deploying on Railway, make sure to deploy the server route and not one of the folders. The root has the configurations necessary to ensure that it deploys correctly.
 
 ## Desktop app (Tauri v2)
 
-RuneChat can be packaged for macOS, Windows, and Linux with Tauri v2. The
-desktop bundle includes the Bun API server as a platform-specific sidecar, so
-chat and text-attachment requests continue to use a local API at
-`127.0.0.1:3000`.
+RuneChat can be packaged for macOS, Windows, and Linux with Tauri v2! I chose this framework because it allows us to do mobile desktop and web from one code base.
 
 ```bash
 bun run tauri:dev
@@ -108,42 +91,24 @@ bun run tauri:build
 
 ### Installing an unsigned macOS build
 
-If macOS blocks the first launch, open **System Settings → Privacy & Security**
-and select **Open Anyway** for RuneChat, then confirm. Only when you trust the
-downloaded release, this Terminal command removes the download quarantine:
+Because Apple really wants me to pay them more money, MacOS will likely not let you run the GitHub build out of the box instead you're going to need to do the following:
+
+Open **System Settings → Privacy & Security**
+and select **Open Anyway** for RuneChat
+
+If that still doesn't work, go ahead and run this command on the app!
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/RuneChat.app
 ```
 
-Unsigned builds can display a Gatekeeper warning; that is expected. Do not run
-the command for an app obtained from an untrusted source.
-
 ## GitHub releases
 
-Pushing a version tag such as `v0.1.0` starts the release workflow. It creates
-a draft GitHub release containing macOS (Apple Silicon and Intel) DMGs, a
-Windows x64 installer, and Android APK/AAB artifacts. Review the draft and
-publish it from GitHub when ready.
-
-The Android release job requires these repository secrets:
-
-- `ANDROID_KEY_BASE64` — base64-encoded upload keystore (`base64 -i upload-keystore.jks` on macOS)
-- `ANDROID_KEY_ALIAS` — the key alias
-- `ANDROID_KEY_PASSWORD` — the keystore/key password
-
-Those values are written only on the GitHub runner to the ignored
-`src-tauri/gen/android/keystore.properties` file. Keep the keystore and its
-password out of Git. Android artifacts are signed with this key and can be
-uploaded to Google Play; the first Play upload still needs to be completed in
-the Play Console.
+The GitHub releases are updated on every single commit. They've all been pretty much tested, and the Android build will not run unless the other three have already succeeded.
 
 ## Future Updates
 
-In the future I want to add the following new features:
-
-- Multi Media Inputs
-- Image/Video generation
+RuneChat is basically done, but I might add a canvas feature as well as a cloud sandbox in the feature.
 
 ## Final Notes
 
