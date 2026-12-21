@@ -23,6 +23,7 @@ Live Demo: [https://runechat.nelx.dev](https://runechat.nelx.dev)
 - [Tech Stack](#tech-stack)
 - [Quick Start](#quick-start)
 - [Railway Deployment](#railway-deployment)
+- [Docker](#docker)
 - [Desktop App (Tauri v2)](#desktop-app-tauri-v2)
   - [Installing an Unsigned macOS Build](#installing-an-unsigned-macos-build)
 - [GitHub Releases](#github-releases)
@@ -79,6 +80,17 @@ bun run dev
 ## Railway deployment
 
 When deploying on Railway, make sure to deploy the server route and not one of the folders. The root has the configurations necessary to ensure that it deploys correctly.
+
+## Docker
+
+Build and run the app (frontend + server) in a single container:
+
+```bash
+docker build -t runechat .
+docker run -p 3000:3000 --env-file .env runechat
+```
+
+Then open [http://localhost:3000](http://localhost:3000). The server listens on `PORT` (default `3000`); configure it with environment variables as described in [`.env.example`](./.env.example).
 
 ## Desktop app (Tauri v2)
 
