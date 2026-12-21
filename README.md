@@ -7,7 +7,7 @@
 A custom AI chatbot interface powered by Hack Club AI!
 Made for Hackclub Horizons!
 
-Live Demo: [https://runechat.elinelson.dev](https://runechat.elinelson.dev)
+Live Demo: [https://runechat.nelx.dev](https://runechat.nelx.dev)
 
 > AI Declaration: This project used AI for the following: Specific help on storage. See more in [`ai-declaration.md`](./ai-declaration.md).
 
